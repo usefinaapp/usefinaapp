@@ -1,0 +1,22 @@
+FINA APP v6 — RESUMO DA ESTRUTURA
+=================================
+Data: 2026-08-19
+
+Origem: arquivo único finaappv6.html (~2,5 MB) separado em pastas.
+
+O que foi feito:
+- CSS extraído para css/styles.css
+- 5 fontes Montserrat (pesos 400/600/700/800/900) extraídas de base64
+  para arquivos .otf em fonts/, com @font-face atualizado
+- Ícones PNG do PWA extraídos de base64 para icons/
+- manifest.json extraído do data URI, com ícones apontando para icons/
+- JavaScript separado em js/fonts-loader.js, js/app.js e js/main.js
+- Service worker extraído do blob inline para sw.js
+  (registro atualizado para navigator.serviceWorker.register('sw.js'))
+- index.html atualizado com referências externas (css, js, ícones, manifest)
+
+Observações:
+- Algumas imagens inline no corpo do HTML (ex.: ícone da tela de termos)
+  permanecem como data URI por fazerem parte do conteúdo.
+- Estratégia do service worker: rede primeiro, cache como reserva offline
+  (cache 'fina-v6').
